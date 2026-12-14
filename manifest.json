@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Artificial Analysis: Hide Deselected Models",
+  "version": "1.0.0",
+  "description": "Removes the faded-out models you haven't selected from Artificial Analysis scatter charts.",
+  "content_scripts": [
+    {
+      "matches": ["*://artificialanalysis.ai/*", "*://*.artificialanalysis.ai/*"],
+      "js": ["hide-ghosts.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "aa-hide-deselected@local",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}
